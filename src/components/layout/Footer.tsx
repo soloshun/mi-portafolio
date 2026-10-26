@@ -78,15 +78,15 @@ export function Footer() {
         </div>
       </div>
 
-      {/* The sign-off stands on the edge line; its descenders cross it. */}
-      <p className="footer-statement" aria-label="At the edge of what is possible.">
-        <span aria-hidden>
-          At the edge of what is <span className="footer-possible">possible.</span>
-        </span>
-      </p>
-      <div className="footer-edge" aria-hidden />
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <p className="footer-statement" aria-label="At the edge of what is possible.">
+          <span aria-hidden>
+            At the edge of what is <span className="footer-possible">possible.</span>
+          </span>
+        </p>
+      </div>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 pt-2 pb-8 sm:flex-row sm:items-center sm:justify-between md:px-8">
         <p className="font-mono text-[11px] text-faint">
           © {new Date().getFullYear()} Solomon Eshun · observations ongoing,
           conclusions provisional
