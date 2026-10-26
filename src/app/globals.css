@@ -544,7 +544,8 @@ body {
 }
 
 /* Footer sign-off ------------------------------------------------------------ */
-/* One line, centred, sized to the same column as the rest of the footer. */
+/* One line, spanning exactly the footer column: left edge of "Say hello" to
+   right edge of "Elsewhere". */
 .footer-statement {
   margin: 5rem 0 2.75rem;
   font-family: var(--font-statement), var(--font-sans);
@@ -557,12 +558,14 @@ body {
   user-select: none;
 }
 
+/* From md up, FitLine sizes the line to the column exactly; this is the
+   starting size before it measures. */
 @media (min-width: 48rem) {
   .footer-statement {
-    /* Text runs about 12.9em wide: fit it to the column, cap at 72rem layout. */
-    font-size: min(calc((100vw - 4rem) / 13.4), 5.1rem);
+    font-size: min(calc((100vw - 4rem) / 13), 5.2rem);
     white-space: nowrap;
   }
+  .footer-line { display: inline-block; }
 }
 
 /* Padding gives the clipped gradient room for the italic overhang and the

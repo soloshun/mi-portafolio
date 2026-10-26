@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { FitLine } from "./FitLine";
 
 export function Footer() {
   return (
@@ -44,7 +45,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="md:justify-self-end">
             <h2 className="label mb-4">Elsewhere</h2>
             <ul className="space-y-2.5">
               {site.socials.map((s) => (
@@ -79,11 +80,9 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <p className="footer-statement" aria-label="At the edge of what is possible.">
-          <span aria-hidden>
-            At the edge of what is <span className="footer-possible">possible.</span>
-          </span>
-        </p>
+        <FitLine className="footer-statement" label="At the edge of what is possible.">
+          At the edge of what is <span className="footer-possible">possible.</span>
+        </FitLine>
       </div>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 pt-2 pb-8 sm:flex-row sm:items-center sm:justify-between md:px-8">
