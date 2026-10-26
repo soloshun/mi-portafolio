@@ -25,7 +25,7 @@ export default function ResearchPage() {
           <dl className="flex flex-wrap gap-x-10 gap-y-4">
             {[
               { k: "Publications", v: String(publications.length) },
-              { k: "Fields", v: "AI · ML · LLMs · Financial ML · Physical AI" },
+              { k: "Fields", v: "AI · Intelligent Systems · Self-Adaptive Systems · Cyber-Physical Systems" },
             ].map((s) => (
               <div key={s.k}>
                 <dt className="label mb-1">{s.k}</dt>
@@ -62,11 +62,13 @@ export default function ResearchPage() {
       <Section className="border-t border-border">
         <Reveal className="rounded-xl border border-border bg-surface p-7 md:p-9">
           <h2 className="label mb-4">A note on author position</h2>
-          <p className="pretty max-w-2xl text-[15px] leading-relaxed text-muted">
+          <p className="pretty text-[15px] leading-relaxed text-muted">
             Author positions are listed exactly as published. On the Moremi
             papers my contribution is the intelligent system and the distributed
-            research infrastructure it runs on — the biology is the domain those
-            systems were pointed at, not my claim to expertise.
+            research infrastructure it runs on. The biology is the domain those
+            systems were pointed at, not my claim to expertise. My own research
+            is in intelligent systems: self-adaptive software today, and
+            cyber-physical systems next.
           </p>
         </Reveal>
       </Section>

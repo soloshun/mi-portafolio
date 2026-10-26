@@ -4,7 +4,7 @@ import { Portrait } from "./Portrait";
 import { PageArt } from "@/components/art/PageArt";
 import { StatusLine } from "@/components/fun/StatusLine";
 
-const TAGS = ["ML", "Data", "LLMs", "Systems", "Physical AI", "Agentic AI"];
+const TAGS = ["AI", "Intelligent Systems", "Self-Adaptive Systems", "Cyber-Physical Systems", "Agentic AI"];
 
 /**
  * One statement, held large. Everything else is support: the name above it,

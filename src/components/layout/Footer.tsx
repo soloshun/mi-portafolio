@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="max-w-sm text-xl leading-snug font-medium text-text">
-              Talk is cheap. Show me the code.
+              At the edge of what is possible.
             </p>
             <a
               href={`mailto:${site.email}`}
