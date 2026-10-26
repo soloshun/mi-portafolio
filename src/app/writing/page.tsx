@@ -2,7 +2,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
-import { writing, coverage } from "@/content/writing";
+import { writing, coverage, publicationIndexes } from "@/content/writing";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -54,26 +54,27 @@ export default function WritingPage() {
             </Reveal>
           ))}
 
-          <Reveal delay={1}>
-            <a
-              href="https://medium.com/@soloshun"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full flex-col justify-between rounded-xl border border-dashed border-border p-7 transition-colors hover:border-accent/50"
-            >
-              <div>
-                <div className="label mb-3">Medium</div>
-                <h2 className="text-lg leading-snug font-semibold text-text transition-colors group-hover:text-accent">
-                  More as it gets written
-                </h2>
-                <p className="pretty mt-3 text-[14.5px] leading-relaxed text-muted">
-                  Build logs from Lumis, notes on pipeline reliability, and
-                  whatever the current problem turns out to be.
-                </p>
-              </div>
-              <span className="mt-5 font-mono text-[11px] text-faint">@soloshun ↗</span>
-            </a>
-          </Reveal>
+          {publicationIndexes.map((pub, i) => (
+            <Reveal key={pub.href} delay={i + 1}>
+              <a
+                href={pub.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col justify-between rounded-xl border border-dashed border-border p-7 transition-colors hover:border-accent/50"
+              >
+                <div>
+                  <div className="label mb-3">All writing on</div>
+                  <h2 className="text-lg leading-snug font-semibold text-text transition-colors group-hover:text-accent">
+                    {pub.name}
+                  </h2>
+                  <p className="pretty mt-3 text-[14.5px] leading-relaxed text-muted">
+                    {pub.note}
+                  </p>
+                </div>
+                <span className="mt-5 font-mono text-[11px] text-faint">{pub.handle} ↗</span>
+              </a>
+            </Reveal>
+          ))}
         </div>
       </Section>
 

@@ -35,6 +35,15 @@ export function Hero() {
 
             <p className="font-mono text-[12px] tracking-[0.24em] text-muted uppercase">
               Solomon Eshun
+              <span className="mx-3 text-border-strong">·</span>
+              <a
+                href="https://lumis.qadimlabs.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-accent"
+              >
+                Founder, Lumis
+              </a>
             </p>
 
             <h1 className="display mt-4 text-[clamp(3.2rem,10vw,7rem)] leading-[0.88] font-normal tracking-[-0.03em] text-text">

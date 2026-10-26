@@ -3,6 +3,23 @@ import type { Experience } from "./types";
 /** Strongest recent roles expand; older roles compress progressively. */
 export const experience: Experience[] = [
   {
+    slug: "lumis",
+    organisation: "Lumis",
+    orgUrl: "https://lumis.qadimlabs.com/",
+    roles: [{ title: "Founder", period: "2026 — Present" }],
+    location: "Accra, Ghana · Remote",
+    period: "2026 — Present",
+    summary:
+      "Building the intelligence layer for complex systems, starting with data and AI: an investigator that finds why a system broke and shows the evidence.",
+    bullets: [
+      "Lumis Data & ML v0.0.1 — read-only incident investigation, built and tested on our own systems, not yet available to teams.",
+      "Open-source Lumis SDK, the GridCast reference estate, and published system studies with every result, misses included.",
+    ],
+    stack: ["Python", "Kubernetes", "Prometheus", "Loki", "Tempo", "Prefect", "PostgreSQL"],
+    weight: 1,
+    relatedProjects: ["lumis-sdk"],
+  },
+  {
     slug: "enbw",
     organisation: "EnBW Energie Baden-Württemberg AG",
     orgUrl: "https://www.enbw.com/company/",
@@ -48,8 +65,8 @@ export const experience: Experience[] = [
     summary:
       "Building the ML and intelligence layer for FX-risk decision support for African businesses.",
     bullets: [
-      "A market-regime engine and a multi-horizon forecasting system, both in active development.",
-      "Deterministic baseline, ML challenger in shadow, LLM context layer — benchmarked before anything is promoted.",
+      "Probabilistic FX intelligence backend: 30-day forecasts with block-bootstrap uncertainty and an LLM reasoning layer.",
+      "Rolling evaluation, calibration and backtesting, with immutable model baselines and audit provenance.",
     ],
     stack: ["Python", "AWS", "MLflow", "Prefect", "FastAPI", "Supabase", "PostgreSQL", "Docker"],
     weight: 1,
@@ -66,8 +83,8 @@ export const experience: Experience[] = [
     summary:
       "Architected autonomous, tool-using research systems and the distributed infrastructure they run on.",
     bullets: [
-      "Moremi Bio — an autonomous research agent that became the core technology behind four co-authored publications.",
-      "The containerised platform and distributed execution layer underneath it, plus the public Co-Researcher agent.",
+      "Moremi Bio — a computational-biology research agent behind four co-authored publications, and its public Co-Researcher.",
+      "The backend under it: 20+ tools and 150+ scientific analyses behind FastAPI, with distributed execution on Celery.",
     ],
     stack: ["Python", "Docker", "FastAPI", "Celery", "RabbitMQ", "Redis", "MongoDB", "React"],
     weight: 2,

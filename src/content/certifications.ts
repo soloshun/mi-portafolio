@@ -17,4 +17,16 @@ export const certifications: Certification[] = [
     image: "/certifications/databricks-data-engineer-professional.png",
     note: "Advanced data engineering on the Databricks platform.",
   },
+  {
+    name: "Databricks Certified Machine Learning Professional",
+    issuer: "Databricks",
+    issued: "Sep 2026",
+    expires: "Sep 2028",
+    verified: true,
+    credentialUrl:
+      "https://credentials.databricks.com/2d46eea5-86bb-4f6a-b7e5-c2ebed3cfe00",
+    credentialId: "195313020",
+    image: "/certifications/databricks-machine-learning-professional.png",
+    note: "Production ML on Databricks: model development, MLOps and deployment.",
+  },
 ];

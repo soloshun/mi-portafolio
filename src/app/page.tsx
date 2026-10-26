@@ -4,22 +4,19 @@ import { Hero } from "@/components/hero/Hero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { FeaturedCard, CompactCard } from "@/components/work/ProjectCard";
+import { FeaturedCard } from "@/components/work/ProjectCard";
 import { PublicationCard } from "@/components/research/PublicationCard";
 import { Timeline } from "@/components/sections/Timeline";
 import { byTier } from "@/content/projects";
 import { publications } from "@/content/publications";
 import { experience } from "@/content/experience";
 import { certifications } from "@/content/certifications";
-import { talks } from "@/content/talks";
 import { writing } from "@/content/writing";
 import { about } from "@/content/about";
 import { site } from "@/content/site";
-import { CodePlate } from "@/components/fun/CodePlate";
 
 export default function Home() {
   const featured = byTier(1);
-  const selected = byTier(2);
   const lead = publications[0];
   const rest = publications.slice(1, 3);
 
@@ -27,7 +24,7 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* 02 — Featured work ------------------------------------------------ */}
+      {/* 01 — Featured work ------------------------------------------------ */}
       <Section id="work">
         <SectionHeader
           index="01"
@@ -66,19 +63,6 @@ export default function Home() {
             {publications.length - 3} more publications
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
-        </Reveal>
-      </Section>
-
-      {/* Epigraph ---------------------------------------------------------- */}
-      <Section className="border-t border-border py-16 md:py-20">
-        <Reveal className="mb-8">
-          <p className="label flex items-center gap-3">
-            <span className="text-accent">—</span>
-            <span>Epigraphs, compiled</span>
-          </p>
-        </Reveal>
-        <Reveal delay={1}>
-          <CodePlate />
         </Reveal>
       </Section>
 
@@ -144,31 +128,16 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 04 — Selected systems --------------------------------------------- */}
-      <Section id="systems" className="border-y border-border bg-surface/40">
+      {/* 04 — Writing ------------------------------------------------------ */}
+      <Section id="writing" className="border-y border-border bg-surface/40">
         <SectionHeader
           index="04"
-          title="Supporting Work"
-          intro="Side quests in agents, computer vision, and learning systems."
-          action={{ label: "Including the archive", href: "/work" }}
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {selected.map((p) => (
-            <CompactCard key={p.slug} project={p} />
-          ))}
-        </div>
-      </Section>
-
-      {/* 05 — Writing ------------------------------------------------------ */}
-      <Section id="writing">
-        <SectionHeader
-          index="05"
           title="Writing"
           intro="Notes from the lab: methods, results, and useful failures."
           action={{ label: "All writing", href: "/writing" }}
         />
         <div className="grid gap-4 md:grid-cols-2">
-          {writing.map((w, i) => (
+          {writing.slice(0, 3).map((w, i) => (
             <Reveal key={w.url} as="article" delay={i}>
               <a
                 href={w.url}
@@ -190,75 +159,26 @@ export default function Home() {
             </Reveal>
           ))}
           <Reveal delay={1}>
-            <a
-              href="https://medium.com/@soloshun"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/writing"
               className="group flex h-full flex-col justify-between rounded-xl border border-dashed border-border p-6 transition-colors hover:border-accent/50"
             >
               <div>
-                <div className="label mb-3">Medium</div>
+                <div className="label mb-3">{writing.length} pieces</div>
                 <h3 className="text-lg leading-snug font-semibold text-text transition-colors group-hover:text-accent">
-                  More notes as they get written
+                  All writing
                 </h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted">
-                  Build logs and technical explainers, mostly about the things
-                  that broke first.
+                  System studies and essays from Lumis, plus earlier notes on Medium.
                 </p>
               </div>
-              <span className="mt-5 font-mono text-[11px] text-faint">@soloshun ↗</span>
-            </a>
+              <span className="mt-5 font-mono text-[11px] text-faint">/writing →</span>
+            </Link>
           </Reveal>
         </div>
       </Section>
 
-      {/* 06 — Talks -------------------------------------------------------- */}
-      <Section id="talks" className="border-y border-border bg-surface/40">
-        <SectionHeader
-          index="06"
-          title="Talks & Teaching"
-          intro="Ideas tested out loud, one question at a time."
-          action={{ label: "All talks", href: "/talks" }}
-        />
-        <ul className="grid gap-5 sm:grid-cols-2">
-          {talks.slice(0, 4).map((t, i) => (
-            <Reveal as="li" key={t.title} delay={i}>
-              <a
-                href={t.links?.[0]?.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface-2">
-                  {t.image ? (
-                    <Image
-                      src={t.image}
-                      alt={t.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                    />
-                  ) : null}
-                </div>
-                <div className="label mt-3 flex items-center gap-2.5">
-                  <span className="text-accent">{t.role}</span>
-                  <span className="text-border-strong">·</span>
-                  <span>{t.date}</span>
-                </div>
-                <h3 className="pretty mt-1.5 text-base leading-snug font-semibold text-text transition-colors group-hover:text-accent">
-                  {t.title}
-                </h3>
-                <p className="mt-1 text-[13px] text-faint">
-                  {t.organisation}
-                  {t.venue ? ` · ${t.venue}` : ""}
-                </p>
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 07 — About ------------------------------------------------------- */}
+      {/* 05 — About ------------------------------------------------------- */}
       <Section id="about">
         <div className="grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
           <Reveal>
@@ -276,7 +196,7 @@ export default function Home() {
 
           <div>
             <div className="label mb-3 flex items-center gap-3">
-              <span className="text-accent">07</span>
+              <span className="text-accent">05</span>
               <span className="h-px w-8 bg-border-strong" />
               <span>About</span>
             </div>
@@ -294,7 +214,7 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 08 — Contact ------------------------------------------------------ */}
+      {/* 06 — Contact ------------------------------------------------------ */}
       <Section id="contact" className="border-t border-border">
         <Reveal className="grid-field rounded-2xl border border-border bg-surface/60 p-8 md:p-14">
           <div className="label mb-5">Contact</div>
