@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Geist, Instrument_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { seo, site } from "@/content/site";
@@ -24,6 +24,13 @@ const display = Newsreader({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+/* The footer sign-off: a clean, slightly characterful grotesk at display size. */
+const statement = Instrument_Sans({
+  variable: "--font-statement",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -146,7 +153,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geist.variable} ${mono.variable} ${display.variable} antialiased`}>
+      <body className={`${geist.variable} ${statement.variable} ${mono.variable} ${display.variable} antialiased`}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:border focus:border-accent focus:bg-bg focus:px-4 focus:py-2 focus:text-sm focus:text-text"

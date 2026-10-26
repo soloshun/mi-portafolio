@@ -162,7 +162,7 @@ export function CompactCard({ project }: { project: Project }) {
           project={project}
           className="mt-3 text-[15px] leading-snug font-semibold text-text"
         />
-        <p className="pretty mt-2 flex-1 text-[13px] leading-[1.6] text-muted clamp-3">
+        <p className="pretty mt-2 flex-1 text-[13px] leading-[1.6] text-muted">
           {project.summary}
         </p>
         <div className="relative z-10 mt-4">

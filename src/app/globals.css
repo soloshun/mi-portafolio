@@ -542,3 +542,55 @@ body {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* Footer sign-off ------------------------------------------------------------ */
+/* One line, edge to edge. Sized in vw so it always spans the page. */
+.footer-statement {
+  position: relative;
+  z-index: 1;
+  margin: 5rem 0 0;
+  padding: 0 1.25rem;
+  font-family: var(--font-statement), var(--font-sans);
+  font-size: clamp(2.6rem, 12.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  user-select: none;
+}
+
+@media (min-width: 48rem) {
+  .footer-statement {
+    padding: 0 2rem;
+    font-size: 7.55vw;
+    white-space: nowrap;
+  }
+}
+
+.footer-possible {
+  display: inline-block;
+  padding-right: 0.08em;
+  font-family: var(--font-display-serif), Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-hover) 35%, var(--text) 50%, var(--accent-hover) 65%, var(--accent) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-edge {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-line) 15%, var(--accent) 55%, var(--accent-line) 85%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-possible { animation: footer-sheen 9s ease-in-out infinite; }
+}
+
+@keyframes footer-sheen {
+  0%, 55%, 100% { background-position: 100% 0; }
+  80% { background-position: 0% 0; }
+}

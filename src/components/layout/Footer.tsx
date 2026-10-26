@@ -3,19 +3,29 @@ import { site } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="mt-28 border-t border-border bg-surface/40">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative mt-28 overflow-hidden border-t border-border bg-surface/40">
+      <div className="mx-auto max-w-6xl px-5 pt-16 md:px-8">
+        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
-            <p className="max-w-sm text-xl leading-snug font-medium text-text">
-              At the edge of what is possible.
-            </p>
+            <h2 className="label mb-4">Say hello</h2>
             <a
               href={`mailto:${site.email}`}
-              className="mt-6 inline-block text-sm text-muted underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              className="group inline-flex items-baseline gap-2 text-lg text-text transition-colors hover:text-accent md:text-xl"
             >
-              {site.email}
+              <span className="underline decoration-border-strong underline-offset-[6px] transition-colors group-hover:decoration-accent">
+                {site.email}
+              </span>
+              <span
+                aria-hidden
+                className="text-accent transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+              Hard problems, research collaborations, or a system that keeps
+              failing in ways nobody can explain.
+            </p>
           </div>
 
           <nav aria-label="Footer">
@@ -66,16 +76,25 @@ export function Footer() {
             </ul>
           </div>
         </div>
+      </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[11px] text-faint">
-            © {new Date().getFullYear()} Solomon Eshun · observations ongoing,
-            conclusions provisional
-          </p>
-          <p className="font-mono text-[11px] text-faint">
-            <span className="text-muted">solo·shun</span>
-          </p>
-        </div>
+      {/* The sign-off stands on the edge line; its descenders cross it. */}
+      <p className="footer-statement" aria-label="At the edge of what is possible.">
+        <span aria-hidden>
+          At the edge of what is <span className="footer-possible">possible.</span>
+        </span>
+      </p>
+      <div className="footer-edge" aria-hidden />
+
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between md:px-8">
+        <p className="font-mono text-[11px] text-faint">
+          © {new Date().getFullYear()} Solomon Eshun · observations ongoing,
+          conclusions provisional
+        </p>
+        <p className="font-mono text-[11px] text-faint">
+          P(possible) &gt; 0 <span className="mx-2 text-border-strong">·</span>
+          <span className="text-muted">solo·shun</span>
+        </p>
       </div>
     </footer>
   );

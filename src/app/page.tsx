@@ -218,10 +218,10 @@ export default function Home() {
       <Section id="contact" className="border-t border-border">
         <Reveal className="grid-field rounded-2xl border border-border bg-surface/60 p-8 md:p-14">
           <div className="label mb-5">Contact</div>
-          <h2 className="balance max-w-2xl text-[clamp(1.7rem,4vw,2.8rem)] leading-[1.08] font-semibold tracking-tight text-text">
+          <h2 className="text-[clamp(1.7rem,4vw,2.8rem)] leading-[1.08] font-semibold tracking-tight text-text">
 Got a problem nobody has cracked yet?
           </h2>
-          <p className="pretty mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
+          <p className="pretty mt-5 text-[15px] leading-relaxed text-muted">
             {about.seeking}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
