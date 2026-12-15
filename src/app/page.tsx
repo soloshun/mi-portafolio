@@ -75,7 +75,7 @@ export default function Home() {
           action={{ label: "Full history", href: "/experience" }}
         />
         <div className="grid gap-14 lg:grid-cols-[1fr_260px] lg:gap-16">
-          <Timeline items={experience.slice(0, 3)} />
+          <Timeline items={experience.slice(0, 4)} />
           <aside className="lg:pt-2">
             <Reveal>
               <h3 className="label mb-4">Certification</h3>

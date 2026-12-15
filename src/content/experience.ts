@@ -3,17 +3,54 @@ import type { Experience } from "./types";
 /** Strongest recent roles expand; older roles compress progressively. */
 export const experience: Experience[] = [
   {
+    slug: "deepfield",
+    organisation: "Deepfield",
+    orgUrl: "https://deepfield.africa/",
+    logo: "/experience/logos/deepfield.svg",
+    roles: [{ title: "Founder", period: "Nov 2026 — Present" }],
+    location: "Accra, Ghana",
+    period: "Nov 2026 — Present",
+    summary:
+      "A data company digitising Africa's data into one platform for science and sovereign AI: gathered with consent, documented, and kept on the continent.",
+    bullets: [
+      "First project: a live digital twin of river turbidity on the Pra, Birim and Ankobra rivers in Ghana, which are affected by illegal mining, built on open satellite, rainfall and weather data.",
+      "Building the Deepfield data platform, where datasets are collected, checked, documented and shared.",
+    ],
+    stack: ["Python", "Sentinel-2", "Prefect", "MLflow", "PostgreSQL", "Parquet"],
+    weight: 1,
+  },
+  {
+    slug: "noeud",
+    organisation: "Noeud",
+    orgUrl: "https://www.getnoeud.com/",
+    logo: "/experience/logos/noeud.png",
+    roles: [
+      { title: "Founding Machine Learning Engineer (R&D)", period: "Jan 2026 — Present" },
+    ],
+    location: "Accra, Ghana · Part-time remote",
+    period: "Jan 2026 — Present",
+    summary:
+      "Building the machine learning and AI infrastructure behind Noeud's currency-risk product, which shows businesses how exchange-rate movements could change what they owe on future payments.",
+    bullets: [
+      "Built a probabilistic forecasting service for the cedi against USD, EUR and GBP, with uncertainty ranges, calibration monitoring and a bounded LLM review of bank rates and news, checked against fixed model baselines.",
+      "Lead research, experiments and pilot deployments, with MLflow experiment tracking and FastAPI services for backtesting and evaluation.",
+    ],
+    stack: ["Python", "AWS", "MLflow", "Prefect", "FastAPI", "Supabase", "PostgreSQL", "Docker"],
+    weight: 1,
+    relatedProjects: ["noeud-fx-intelligence"],
+  },
+  {
     slug: "lumis",
     organisation: "Lumis",
     orgUrl: "https://lumis.qadimlabs.com/",
-    roles: [{ title: "Founder", period: "2026 — Present" }],
+    roles: [{ title: "Independent Research", period: "2026 — Present" }],
     location: "Accra, Ghana · Remote",
     period: "2026 — Present",
     summary:
-      "Building the intelligence layer for complex systems, starting with data and AI: an investigator that finds why a system broke and shows the evidence.",
+      "Open research on making AI diagnosis of system failures trustworthy: an LLM proposes possible causes, and the system tests each one against evidence before it concludes.",
     bullets: [
-      "Lumis Data & ML v0.0.1 — read-only incident investigation, built and tested on our own systems, not yet available to teams.",
-      "Open-source Lumis SDK, the GridCast reference estate, and published system studies with every result, misses included.",
+      "Open-source Lumis SDK, evaluated on the GridCast test system: the right cause in 25 of 28 runs, against 15 of 28 for single-pass diagnosis.",
+      "Published system studies with every result, misses included.",
     ],
     stack: ["Python", "Kubernetes", "Prometheus", "Loki", "Tempo", "Prefect", "PostgreSQL"],
     weight: 1,
@@ -26,15 +63,15 @@ export const experience: Experience[] = [
     logo: "/experience/logos/enbw-mark.svg",
     relationship: "via Ishango.ai, London, UK",
     roles: [
-      { title: "MLOps Engineer", period: "Mar 2026 — Present" },
+      { title: "MLOps Engineer", period: "Mar 2026 — Nov 2026" },
       { title: "Data Platform Engineer", period: "Jan 2026 — Mar 2026" },
     ],
     location: "Karlsruhe, Germany · Remote",
-    period: "Jan 2026 — Present",
+    period: "Jan 2026 — Nov 2026",
     summary:
-      "Sitting between data scientists and production: moving completed ML work into operable systems, and keeping them running.",
+      "Sat between data scientists and production: moved completed ML work into operable systems, and kept them running.",
     bullets: [
-      "Production ML and data workflows across multiple teams — deployment, observability, incident investigation.",
+      "Ran production ML and data workflows across multiple teams: deployment, observability and incident investigation.",
       "Contributed to an internal Python framework that standardises how engineers define and operate data jobs.",
     ],
     stack: [
@@ -51,26 +88,6 @@ export const experience: Experience[] = [
     ],
     weight: 1,
     relatedProjects: ["enbw-data-platform-mlops"],
-  },
-  {
-    slug: "noeud",
-    organisation: "Noeud",
-    orgUrl: "https://www.getnoeud.com/",
-    logo: "/experience/logos/noeud.png",
-    roles: [
-      { title: "Founding Machine Learning Engineer (R&D)", period: "Oct 2025 — Present" },
-    ],
-    location: "Accra, Ghana · Part-time remote",
-    period: "Oct 2025 — Present",
-    summary:
-      "Building the ML and intelligence layer for FX-risk decision support for African businesses.",
-    bullets: [
-      "Probabilistic FX intelligence backend: 30-day forecasts with block-bootstrap uncertainty and an LLM reasoning layer.",
-      "Rolling evaluation, calibration and backtesting, with immutable model baselines and audit provenance.",
-    ],
-    stack: ["Python", "AWS", "MLflow", "Prefect", "FastAPI", "Supabase", "PostgreSQL", "Docker"],
-    weight: 1,
-    relatedProjects: ["noeud-fx-intelligence"],
   },
   {
     slug: "minohealth",

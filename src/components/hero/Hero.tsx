@@ -37,12 +37,12 @@ export function Hero() {
               Solomon Eshun
               <span className="mx-3 text-border-strong">·</span>
               <a
-                href="https://lumis.qadimlabs.com/"
+                href="https://deepfield.africa/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-accent"
               >
-                Founder, Lumis
+                Founder, Deepfield
               </a>
             </p>
 

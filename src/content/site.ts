@@ -1,14 +1,14 @@
 export const site = {
   name: "Solomon Eshun",
   alias: "Solo Shun",
-  role: "Founder, Lumis · AI, data & intelligent systems engineer",
-  positioning: "Founder of Lumis. AI, data and intelligent systems engineer.",
+  role: "Founder, Deepfield · AI, data & intelligent systems engineer",
+  positioning: "Founder of Deepfield. AI, data and intelligent systems engineer.",
   supporting:
     "Building intelligent systems that can explain their own failures — production MLOps, evidence-grounded agents, financial ML and applied research.",
   email: "solomoneshun373@gmail.com",
   url: "https://solomoneshun.vercel.app",
   cv: "/SolomonEshun_Resume_AI_ML_Engineer.pdf",
-  currentlyBuilding: "Lumis — the intelligence layer for complex systems",
+  currentlyBuilding: "Deepfield: Africa's data in one platform for science and sovereign AI",
   socials: [
     { label: "GitHub", handle: "soloshun", href: "https://github.com/soloshun" },
     {
@@ -38,9 +38,9 @@ export const site = {
 } as const;
 
 export const seo = {
-  title: "Solomon Eshun — Founder, Lumis · AI, data & intelligent systems engineer",
+  title: "Solomon Eshun — Founder, Deepfield · AI, data & intelligent systems engineer",
   description:
-    "Solomon Eshun is the founder of Lumis and an AI, data and intelligent systems engineer — production MLOps, evidence-grounded agentic systems, financial ML and applied research.",
+    "Solomon Eshun is the founder of Deepfield and an AI, data and intelligent systems engineer: production MLOps, evidence-grounded agentic systems, financial ML and applied research.",
   keywords: [
     "AI engineer",
     "MLOps engineer",
