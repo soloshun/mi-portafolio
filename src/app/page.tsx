@@ -13,16 +13,35 @@ import {
 import { favourites, widths } from "@/content/gallery";
 import portrait from "../../public/img/solomon-cutout.png";
 
+/** A link that leaves the site. It opens in a new tab, so this page stays put. */
+function Out({ children, ...link }: React.ComponentProps<"a">) {
+  return (
+    <a target="_blank" rel="noopener" {...link}>
+      {children}
+      <span className="unseen"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** A small aside in code, beside a heading. Decoration only. */
+function Code({ children }: { children: string }) {
+  return (
+    <code className="code" aria-hidden>
+      {children}
+    </code>
+  );
+}
+
 function Rows({ items }: { items: Row[] }) {
   return (
     <ul className="rows">
       {items.map((item) => (
         <li key={item.href}>
-          <a href={item.href}>
+          <Out href={item.href}>
             <span className="row-title">{item.title}</span>
             <span className="row-when">{item.when}</span>
             {item.note ? <span className="row-note">{item.note}</span> : null}
-          </a>
+          </Out>
         </li>
       ))}
     </ul>
@@ -48,7 +67,7 @@ export default function Home() {
           </h1>
           <p className="lead">
             I&rsquo;m Solomon Eshun, founder of{" "}
-            <a href="https://deepfield.africa/">Deepfield</a>. I work in data, science and
+            <Out href="https://deepfield.africa/">Deepfield</Out>. I work in data, science and
             AI, and study why systems fail.
           </p>
         </div>
@@ -62,27 +81,31 @@ export default function Home() {
             ten days at a patch of sky nobody had studied, and found about 3,000
             galaxies. I think Africa&rsquo;s data is like that.
           </p>
-          <a className="more" href="https://deepfield.africa/">
+          <Out className="more" href="https://deepfield.africa/">
             deepfield.africa
-          </a>
+          </Out>
         </div>
       </section>
 
       <section className="wrap block" id="work">
-        <h2>Work</h2>
+        <h2>
+          Work <Code>while (true)</Code>
+        </h2>
         <div>
           <Rows items={work} />
           <p className="aside">
             Databricks certified professional in{" "}
-            <a href={certifications[0].href}>{certifications[0].label}</a> and{" "}
-            <a href={certifications[1].href}>{certifications[1].label}</a>. The rest is in
-            my <a href={site.cv}>CV</a>.
+            <Out href={certifications[0].href}>{certifications[0].label}</Out> and{" "}
+            <Out href={certifications[1].href}>{certifications[1].label}</Out>. The rest is in
+            my <Out href={site.cv}>CV</Out>.
           </p>
         </div>
       </section>
 
       <section className="wrap block" id="research">
-        <h2>Research</h2>
+        <h2>
+          Research <Code>try / catch</Code>
+        </h2>
         <div>
           <Rows items={[paper]} />
           <p className="aside">
@@ -90,7 +113,7 @@ export default function Home() {
             {coauthored.map((c, i) => (
               <span key={c.href}>
                 {i === 0 ? "" : i === coauthored.length - 1 ? " and " : ", "}
-                <a href={c.href}>{c.label}</a>
+                <Out href={c.href}>{c.label}</Out>
               </span>
             ))}
             .
@@ -99,12 +122,14 @@ export default function Home() {
       </section>
 
       <section className="wrap block" id="writing">
-        <h2>Writing</h2>
+        <h2>
+          Writing <Code>{"// comments"}</Code>
+        </h2>
         <div>
           <Rows items={writing} />
           <p className="aside">
-            More from <a href="https://www.deepfield.africa/research/">Deepfield</a> and{" "}
-            <a href="https://lumis.qadimlabs.com/blog">Lumis</a>.
+            More from <Out href="https://www.deepfield.africa/research/">Deepfield</Out> and{" "}
+            <Out href="https://lumis.qadimlabs.com/blog">Lumis</Out>.
           </p>
         </div>
       </section>
@@ -135,17 +160,20 @@ export default function Home() {
         <DeepField bright />
         <div className="wrap">
           <p className="closing-line">At the edge of what is possible.</p>
-          <a className="email" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
+          <p className="emails">
+            <a href={`mailto:${site.email}`}>{site.email}</a>&nbsp;
+            <Code>||</Code>
+            <span className="unseen">or</span>{" "}
+            <a href={`mailto:${site.gmail}`}>{site.gmail}</a>
+          </p>
           <ul className="links">
             {site.links.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <Out href={l.href}>{l.label}</Out>
               </li>
             ))}
             <li>
-              <a href={site.cv}>CV</a>
+              <Out href={site.cv}>CV</Out>
             </li>
             <li>
               <Link href="/gallery" lang="es">Galería</Link>

@@ -6,7 +6,8 @@ export const site = {
   title: "Solomon Eshun, founder of Deepfield",
   description:
     "Solomon Eshun is the founder of Deepfield, a data and AI infrastructure company. He works in data, science and AI, and studies why systems fail.",
-  email: "solomoneshun373@gmail.com",
+  email: "solomon@deepfield.africa",
+  gmail: "solomoneshun373@gmail.com",
   cv: "/SolomonEshun_Resume_AI_ML_Engineer.pdf",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/solomon-eshun-788568317" },

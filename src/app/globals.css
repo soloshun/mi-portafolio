@@ -59,8 +59,7 @@ a {
 }
 
 p a,
-.more,
-.email {
+.more {
   text-decoration: underline;
   text-decoration-color: rgba(242, 238, 230, 0.35);
   text-decoration-thickness: 1px;
@@ -69,8 +68,7 @@ p a,
 }
 
 p a:hover,
-.more:hover,
-.email:hover {
+.more:hover {
   text-decoration-color: var(--point);
 }
 
@@ -95,6 +93,16 @@ p a:hover,
 .skip {
   position: absolute;
   left: -999px;
+}
+
+/* For screen readers only. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .skip:focus {
@@ -233,6 +241,21 @@ h1 span {
   letter-spacing: -0.01em;
 }
 
+.code {
+  font: 14px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.block h2 .code {
+  margin-left: 4px;
+}
+
+.emails .code {
+  color: var(--point);
+}
+
 .rows li {
   border-top: 1px solid var(--line);
 }
@@ -355,10 +378,16 @@ h1 span {
   letter-spacing: -0.02em;
 }
 
-.email {
-  display: inline-block;
+/* The sky comes up slowly out of the black, with no edge at the top. */
+.closing .deep-field {
+  -webkit-mask-image: linear-gradient(transparent, rgba(0, 0, 0, 0.12) 18%, rgba(0, 0, 0, 0.5) 40%, #000 70%);
+  mask-image: linear-gradient(transparent, rgba(0, 0, 0, 0.12) 18%, rgba(0, 0, 0, 0.5) 40%, #000 70%);
+}
+
+.emails {
   margin-top: 32px;
   font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.8;
 }
 
 .links {
