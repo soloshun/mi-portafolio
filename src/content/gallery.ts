@@ -46,7 +46,7 @@ export const journey: Year[] = [
       { src: "/gallery/lab-above.jpg", caption: "Two notebooks, two screens, two phones 🙃", width: 1105, height: 1280 },
       { src: "/gallery/lab-hoodie.jpg", caption: "Still going to make it.", width: 1200, height: 1600 },
       { src: "/gallery/lab-desk.jpg", caption: "At my desk.", width: 1200, height: 1600 },
-      { src: "/gallery/lab-lights.jpg", caption: "Lights down, with the MinoHealth team.", width: 960, height: 1280 },
+      { src: "/gallery/lab-lights.jpg", caption: "A very serious meeting with Darlington Akogo, CEO of MinoHealth, in the middle 🙃", width: 960, height: 1280 },
       { src: "/gallery/run2.jpeg", caption: "Teaching students in Montserrat, Grenada and Dominica, online.", width: 1080, height: 810 },
       { src: "/gallery/glb3.jpg", caption: "Debugging together at Global Code, Cape Coast.", width: 2048, height: 1365 },
       { src: "/gallery/glb5.jpeg", caption: "Teaching at Global Code, a year after I was the student.", width: 1080, height: 808 },
