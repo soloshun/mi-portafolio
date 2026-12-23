@@ -1,172 +1,77 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
+import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { seo, site } from "@/content/site";
-import { Shell } from "@/components/layout/Shell";
-import { ThemeSync } from "@/components/layout/ThemeSync";
-import { ScrollTop } from "@/components/layout/ScrollTop";
-import { JsonLd } from "@/components/layout/JsonLd";
-import { Footer } from "@/components/layout/Footer";
-import { Grain } from "@/components/fun/Grain";
+import { site } from "@/content/site";
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-/* A literary serif for headings — the site should read like a journal, not a
-   dashboard. Body stays a neutral sans; data stays mono. */
-const display = Newsreader({
-  variable: "--font-display-serif",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-/* The footer sign-off: a clean, slightly characterful grotesk at display size. */
-const statement = Instrument_Sans({
-  variable: "--font-statement",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono-jb",
-  subsets: ["latin"],
-  display: "swap",
-});
+const sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  applicationName: `${site.name} Portfolio`,
-  title: {
-    default: seo.title,
-    template: "%s · Solomon Eshun",
-  },
-  description: seo.description,
-  keywords: seo.keywords,
+  title: { default: site.title, template: `%s · ${site.name}` },
+  description: site.description,
   authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
-  publisher: site.name,
-  category: "technology",
-  classification: "Personal portfolio, engineering and research",
-  referrer: "origin-when-cross-origin",
-  alternates: { canonical: "/", languages: { "en-GB": "/" } },
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    url: site.url,
+    url: "./",
     siteName: site.name,
-    title: seo.title,
-    description: seo.description,
-    locale: "en_GB",
-    images: [
-      {
-        url: "/screenshot.png",
-        width: 2944,
-        height: 1814,
-        alt: "Solomon Eshun portfolio homepage — A search into the unknown",
-      },
-    ],
+    title: site.title,
+    description: site.description,
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Solomon Eshun. In search of the unknown." }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: seo.title,
-    description: seo.description,
-    images: ["/screenshot.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [{ url: "/hero-favicon.ico", type: "image/x-icon" }],
     apple: [{ url: "/favicon-hero.png", sizes: "512x512", type: "image/png" }],
   },
-  manifest: "/manifest.webmanifest",
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c0e" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#0d0c0a" };
 
-const jsonLd = {
+/** Tells search engines who this is. */
+const person = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${site.url}/#person`,
-      name: site.name,
-      alternateName: site.alias,
-      jobTitle: site.role,
-      description: site.positioning,
-      email: `mailto:${site.email}`,
-      url: site.url,
-      image: `${site.url}/img/hero-unknown-v2.png`,
-      sameAs: site.socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
-      knowsAbout: [
-        "MLOps",
-        "Data engineering",
-        "Agentic AI systems",
-        "Machine learning research",
-        "Distributed systems",
-        "Financial machine learning",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      url: site.url,
-      name: `${site.name} Portfolio`,
-      description: seo.description,
-      inLanguage: "en-GB",
-      publisher: { "@id": `${site.url}/#person` },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${site.url}/#profile`,
-      url: site.url,
-      name: seo.title,
-      description: seo.description,
-      isPartOf: { "@id": `${site.url}/#website` },
-      mainEntity: { "@id": `${site.url}/#person` },
-      primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}/img/hero-unknown-v2.png` },
-    },
-  ],
+  "@type": "Person",
+  name: site.name,
+  alternateName: "Solo Shun",
+  jobTitle: "Founder",
+  worksFor: { "@type": "Organization", name: "Deepfield", url: "https://deepfield.africa/" },
+  description: site.description,
+  url: site.url,
+  image: `${site.url}/img/speaking.jpeg`,
+  sameAs: site.links.map((l) => l.href),
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geist.variable} ${statement.variable} ${mono.variable} ${display.variable} antialiased`}>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:border focus:border-accent focus:bg-bg focus:px-4 focus:py-2 focus:text-sm focus:text-text"
-        >
+    // The font variables go on <html> so that :root in globals.css can read them.
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+      <body>
+        <a className="skip" href="#main">
           Skip to content
         </a>
-        <Grain />
-        <ThemeSync />
-        <ScrollTop />
-        <Shell />
-        <main id="main">{children}</main>
-        <Footer />
-        <JsonLd data={jsonLd} />
+        <header className="bar">
+          <div className="wrap">
+            <Link className="bar-name" href="/">
+              {site.name}
+            </Link>
+            <nav aria-label="Main">
+              <Link href="/#work">Work</Link>
+              <Link href="/#research">Research</Link>
+              <Link href="/#writing">Writing</Link>
+              <Link href="/gallery" lang="es">Galería</Link>
+            </nav>
+          </div>
+        </header>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
         <Analytics />
         <SpeedInsights />
       </body>

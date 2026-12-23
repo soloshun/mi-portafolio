@@ -1,171 +1,107 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { gallery, galleryGroups } from "@/content/gallery";
-import { inView, revealUp } from "@/lib/motion";
+import { useRef, useState } from "react";
+import { journey } from "@/content/gallery";
 
+const gallery = journey.flatMap(({ year, photos }) => photos.map((photo) => ({ ...photo, year })));
+
+/** Arrow and close icons from Lucide (lucide.dev, ISC licence). */
+const icons = {
+  left: "M19 12H5m7 7-7-7 7-7",
+  right: "M5 12h14m-7-7 7 7-7 7",
+  close: "M18 6 6 18M6 6l12 12",
+};
+
+function Icon({ name }: { name: keyof typeof icons }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={icons[name]} />
+    </svg>
+  );
+}
+
+/** One chapter a year. Pressing a photo opens it large. */
 export function GalleryGrid() {
-  const [group, setGroup] = useState("All");
-  const [open, setOpen] = useState<number | null>(null);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const current = index === null ? null : gallery[index];
 
-  const items = useMemo(
-    () => (group === "All" ? gallery : gallery.filter((g) => g.group === group)),
-    [group]
-  );
-
-  const close = useCallback(() => setOpen(null), []);
-  const step = useCallback(
-    (d: number) =>
-      setOpen((i) => (i === null ? i : (i + d + items.length) % items.length)),
-    [items.length]
-  );
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, close, step]);
-
-  const current = open === null ? null : items[open];
+  const step = (by: number) =>
+    setIndex((i) => (i === null ? i : (i + by + gallery.length) % gallery.length));
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap gap-2">
-        {galleryGroups.map((g) => (
-          <button
-            key={g}
-            type="button"
-            onClick={() => {
-              setGroup(g);
-              setOpen(null);
-            }}
-            className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-[0.06em] uppercase transition-colors ${
-              group === g
-                ? "border-accent/50 bg-accent-soft text-accent"
-                : "border-border text-faint hover:border-border-strong hover:text-muted"
-            }`}
-          >
-            {g}
-          </button>
-        ))}
-      </div>
+      {journey.map(({ year, line, photos }) => (
+        <section className="year" key={year}>
+          <header>
+            <h2>{year}</h2>
+            <p>{line}</p>
+          </header>
+          <div className="wall">
+            {photos.map((photo) => (
+              <figure
+                key={photo.src}
+                style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
+              >
+                <button
+                  type="button"
+                  aria-label={`Open photo: ${photo.caption}`}
+                  onClick={() => {
+                    setIndex(gallery.findIndex((p) => p.src === photo.src));
+                    viewer.current?.showModal();
+                  }}
+                >
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(max-width: 800px) 90vw, 560px"
+                  />
+                </button>
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
 
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
-        {items.map((item, i) => (
-          <motion.figure
-            key={item.src}
-            variants={revealUp}
-            custom={Math.min(i, 6)}
-            initial="hidden"
-            whileInView="show"
-            viewport={inView}
-            className="break-inside-avoid"
-          >
-            <button
-              type="button"
-              onClick={() => setOpen(i)}
-              className="group block w-full overflow-hidden rounded-lg border border-border bg-surface-2 text-left"
-              aria-label={`Open image: ${item.alt}`}
-            >
-              <span className="relative block">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={800}
-                  height={600}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                />
-              </span>
-              <span className="flex items-start justify-between gap-3 p-3.5">
-                <span className="pretty text-[13px] leading-snug text-muted">
-                  {item.caption}
-                </span>
-                <span className="shrink-0 font-mono text-[10px] text-faint">{item.year}</span>
-              </span>
-            </button>
-          </motion.figure>
-        ))}
-      </div>
-
-      <AnimatePresence>
+      <dialog
+        ref={viewer}
+        className="viewer"
+        aria-label="Photo"
+        onClose={() => setIndex(null)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") step(1);
+          if (e.key === "ArrowLeft") step(-1);
+        }}
+      >
         {current ? (
-          <motion.div
-            className="fixed inset-0 z-[120] flex items-center justify-center p-4 md:p-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={current.alt}
-          >
-            <div className="absolute inset-0 bg-bg/94 backdrop-blur-md" onClick={close} />
-            <motion.div
-              initial={{ scale: 0.97, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.98, opacity: 0 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex max-h-full w-full max-w-4xl flex-col"
-            >
-              <div className="relative overflow-hidden rounded-lg border border-border bg-surface-2">
-                <Image
-                  src={current.src}
-                  alt={current.alt}
-                  width={1600}
-                  height={1200}
-                  sizes="100vw"
-                  className="max-h-[72vh] w-full object-contain"
-                />
-              </div>
-              <div className="mt-4 flex items-start justify-between gap-6">
-                <p className="pretty max-w-2xl text-[14px] leading-relaxed text-muted">
-                  {current.caption}
-                </p>
-                <p className="shrink-0 font-mono text-[11px] text-faint">
-                  {open! + 1} / {items.length}
-                </p>
-              </div>
-              <div className="mt-4 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label="Previous image"
-                  className="grid size-9 place-items-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label="Next image"
-                  className="grid size-9 place-items-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text"
-                >
-                  →
-                </button>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="ml-auto rounded-full border border-border bg-surface px-4 py-2 font-mono text-[11px] text-muted transition-colors hover:border-border-strong hover:text-text"
-                >
-                  Close · esc
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
+          <>
+            <Image
+              key={current.src}
+              src={current.src}
+              alt={current.caption}
+              width={current.width}
+              height={current.height}
+              sizes="100vw"
+            />
+            <p>
+              <span>{current.year}</span> {current.caption}
+            </p>
+            <button type="button" className="prev" aria-label="Previous photo" onClick={() => step(-1)}>
+              <Icon name="left" />
+            </button>
+            <button type="button" className="next" aria-label="Next photo" onClick={() => step(1)}>
+              <Icon name="right" />
+            </button>
+            <button type="button" className="close" aria-label="Close" onClick={() => viewer.current?.close()}>
+              <Icon name="close" />
+            </button>
+          </>
         ) : null}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 }

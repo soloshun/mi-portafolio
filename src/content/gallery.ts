@@ -1,242 +1,70 @@
-import type { GalleryItem } from "./types";
+export type Photo = { src: string; caption: string; width: number; height: number };
+export type Year = { year: string; line: string; photos: Photo[] };
 
 /**
- * Field notes — the human layer. Secondary to the work, deliberately.
- * To add: drop a compressed image in /public/gallery and add an entry here.
+ * The journey, newest year first, back to where it began. To add a photo, put a compressed image in
+ * /public/gallery and add it to its year with its real width and height.
  */
-export const gallery: GalleryItem[] = [
+export const journey: Year[] = [
   {
-    src: "/gallery/indaba2026_1.jpeg",
-    alt: "Presenting the AI agents workshop at Ghana Data Science Summit 2026",
-    caption:
-      "Presenting “Building Useful AI Agents with Agno + OpenRouter” at the Ghana Data Science Summit / IndabaX Ghana.",
     year: "2026",
-    group: "Talks & teaching",
+    line: "Worked remotely, late into the night. Started Deepfield.",
+    photos: [
+      { src: "/gallery/enbw3.jpeg", caption: "Remote work at EnBW.", width: 1200, height: 1600 },
+      { src: "/gallery/noeud1.jpeg", caption: "Building Noeud after midnight.", width: 1152, height: 2048 },
+      { src: "/gallery/enbw5.jpeg", caption: "The desk.", width: 1152, height: 2048 },
+      { src: "/gallery/indaba2026_1.jpeg", caption: "Building Useful AI Agents, Ghana Data Science Summit.", width: 2000, height: 1333 },
+      { src: "/gallery/indaba2026_2.jpeg", caption: "Same workshop, taking questions.", width: 2000, height: 1333 },
+    ],
   },
   {
-    src: "/gallery/indaba2026_2.jpeg",
-    alt: "Workshop session at Ghana Data Science Summit 2026",
-    caption: "Working through agent tool use and orchestration with the room.",
-    year: "2026",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/indaba2026_3.jpeg",
-    alt: "Workshop session at Ghana Data Science Summit 2026",
-    caption: "Ghana Data Science Summit / IndabaX Ghana, 2026.",
-    year: "2026",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/noeud1.jpeg",
-    alt: "Late-night work on Noeud infrastructure",
-    caption: "Building Noeud infrastructure. Burning the midnight candle 🕯️",
-    year: "2026",
-    group: "Building",
-  },
-  {
-    src: "/gallery/noeud2.jpeg",
-    alt: "Late-night work on Noeud",
-    caption: "Late nights. Rest at the end, not in the middle.",
-    year: "2026",
-    group: "Building",
-  },
-  { src: "/gallery/enbw3.jpeg", alt: "Remote work setup", caption: "Remote work at EnBW.", year: "2026", group: "Building" },
-  { src: "/gallery/enbw5.jpeg", alt: "Remote work setup", caption: "Remote work at EnBW.", year: "2026", group: "Building" },
-  { src: "/gallery/enbw1.jpeg", alt: "Remote work setup", caption: "Remote work at EnBW.", year: "2026", group: "Building" },
-  { src: "/gallery/enbw2.jpeg", alt: "Remote work setup", caption: "Remote work at EnBW.", year: "2026", group: "Building" },
-  { src: "/gallery/enbw4.jpeg", alt: "Remote work setup", caption: "Remote work at EnBW.", year: "2026", group: "Building" },
-  {
-    src: "/gallery/3.jpg",
-    alt: "Presenting at Tech & Beyond Expo",
-    caption: "Presenting on Software Engineering in the Age of AI at Academic City University.",
     year: "2025",
-    group: "Talks & teaching",
+    line: "Flew drones over farms. Taught what I knew.",
+    photos: [
+      { src: "/gallery/cadi3.jpg", caption: "Landing in the Savannah Region with the team.", width: 800, height: 600 },
+      { src: "/gallery/cadi6.jpeg", caption: "Carrying the drone. The fence keeps cattle off the yams.", width: 809, height: 1080 },
+      { src: "/gallery/cadi2.jpg", caption: "Field day with the team and an extension officer.", width: 800, height: 600 },
+      { src: "/gallery/cadi9.jpg", caption: "With the team and a local farmer.", width: 1178, height: 1600 },
+      { src: "/gallery/cadi5.jpg", caption: "Accra from the window, flying home.", width: 960, height: 1280 },
+      { src: "/gallery/ind2.jpg", caption: "IndabaX Ghana, Ashesi University.", width: 2048, height: 1536 },
+      { src: "/gallery/ind3.jpg", caption: "After the LoRA fine-tuning workshop.", width: 2048, height: 1536 },
+      { src: "/gallery/run2.jpeg", caption: "Teaching students in Montserrat, Grenada and Dominica, online.", width: 1080, height: 810 },
+      { src: "/gallery/glb3.jpg", caption: "Debugging together at Global Code, Cape Coast.", width: 2048, height: 1365 },
+      { src: "/gallery/glb5.jpeg", caption: "Teaching at Global Code, a year after I was the student.", width: 1080, height: 808 },
+      { src: "/gallery/ds1.jpg", caption: "DS-I Africa Consortium Meeting.", width: 3024, height: 4032 },
+      { src: "/gallery/1_1.jpeg", caption: "Finishing the portrait, DS-I Africa.", width: 1080, height: 810 },
+      { src: "/gallery/3.jpg", caption: "Software engineering in the age of AI, Tech & Beyond Expo.", width: 2400, height: 3600 },
+    ],
   },
   {
-    src: "/gallery/2.jpg",
-    alt: "Speaking at Tech & Beyond Expo 2025",
-    caption: "Presenting on Software Engineering in the Age of AI at Academic City University.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/ind1.jpg",
-    alt: "LoRA fine-tuning workshop at IndabaX Ghana",
-    caption: "LoRA fine-tuning workshop at IndabaX Ghana, Ashesi University.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/ind2.jpg",
-    alt: "LoRA fine-tuning workshop at IndabaX Ghana",
-    caption: "LoRA fine-tuning workshop at IndabaX Ghana, Ashesi University.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/ind3.jpg",
-    alt: "LoRA fine-tuning workshop at IndabaX Ghana",
-    caption: "LoRA fine-tuning workshop at IndabaX Ghana, Ashesi University.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/ds3.jpeg",
-    alt: "DS-I Africa Consortium Meeting",
-    caption: "At the DS-I Africa Consortium Meeting 2025.",
-    year: "2025",
-    group: "Community",
-  },
-  {
-    src: "/gallery/ds1.jpg",
-    alt: "DS-I Africa Consortium Meeting",
-    caption: "At the DS-I Africa Consortium Meeting 2025.",
-    year: "2025",
-    group: "Community",
-  },
-  {
-    src: "/gallery/ds4.jpeg",
-    alt: "DS-I Africa Consortium Meeting",
-    caption: "At the DS-I Africa Consortium Meeting 2025.",
-    year: "2025",
-    group: "Community",
-  },
-  {
-    src: "/gallery/cadi1.jpg",
-    alt: "First drone mapping site in the Bono Region",
-    caption: "First drone mapping site in the Bono Region for the CADI AI pilot.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi4.jpg",
-    alt: "Operating a DJI Phantom 4 Pro with the team",
-    caption: "Operating the DJI Phantom 4 Pro with the team, a farmer and an extension officer.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi9.jpg",
-    alt: "Team and a local farmer during field operations",
-    caption: "With teammates Donald and BoBT and a local farmer during field operations.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi2.jpg",
-    alt: "Team and extension officer on site",
-    caption: "With teammates Donald and BoBT and a local extension officer during field operations.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi6.jpeg",
-    alt: "On the field with the drone bag",
-    caption: "On the field with the drone bag — the metal fences here protect yams from hungry cattle 😅",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi3.jpg",
-    alt: "Arrival in the Savannah Region",
-    caption: "First landing in the Savannah Region with the team for agricultural data collection.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi5.jpg",
-    alt: "Aerial view of Accra from a plane window",
-    caption: "Accra from the plane window, flying back from Sunyani after CADI AI field operations.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/cadi7.jpeg",
-    alt: "Back at Accra airport with the team",
-    caption: "Back at Accra airport with the team after a successful drone mapping mission.",
-    year: "2025",
-    group: "Field work",
-  },
-  {
-    src: "/gallery/run1.jpeg",
-    alt: "Runmila AI Institute Summer Camp",
-    caption:
-      "Teaching Python and generative AI to students from Montserrat, Grenada and Dominica at the Runmila AI Summer Camp.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/run2.jpeg",
-    alt: "Hands-on LLM session at Runmila AI Institute",
-    caption: "A hands-on session on large language models and AI agents via Google Colab.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/glb4.jpeg",
-    alt: "Mentoring at the Global Code bootcamp",
-    caption: "Mentoring students in Python and AI integration at the University of Cape Coast.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/glb3.jpg",
-    alt: "Debugging student code at the Global Code bootcamp",
-    caption: "Debugging student code with co-instructor Zenas, University of Cape Coast.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/glb5.jpeg",
-    alt: "Mentoring at the Global Code bootcamp",
-    caption: "Mentoring students in Python and AI integration at the University of Cape Coast.",
-    year: "2025",
-    group: "Talks & teaching",
-  },
-  {
-    src: "/gallery/glb2.jpg",
-    alt: "Presenting ActiveTrack at the Global Code project display",
-    caption:
-      "Presenting ActiveTrack at the Global Code project display — an AI-driven fitness tracker using IoT, LSTM models and open-source LLMs.",
     year: "2024",
-    group: "Earlier",
+    line: "Finished university. Joined an AI lab.",
+    photos: [
+      { src: "/gallery/glb2.jpg", caption: "Showing ActiveTrack, an AI fitness tracker, at Global Code.", width: 800, height: 533 },
+      { src: "/gallery/glb1.jpg", caption: "Three weeks of Python and Raspberry Pi, done.", width: 800, height: 600 },
+    ],
   },
   {
-    src: "/gallery/glb1.jpg",
-    alt: "Global Code certificate ceremony",
-    caption: "Receiving the certificate for the Global Code 3-week programming camp (Raspberry Pi & Python).",
-    year: "2024",
-    group: "Earlier",
-  },
-  {
-    src: "/gallery/rob3.jpeg",
-    alt: "Robotics and IoT TransforME exhibition",
-    caption: "Showcasing the award-winning project at the Robotics and IoT TransforME exhibition.",
     year: "2023",
-    group: "Earlier",
-  },
-  {
-    src: "/gallery/rob1.jpg",
-    alt: "Best Participant award for robotics and IoT",
-    caption: "Best Participant award for performance and innovation in Robotics and IoT.",
-    year: "2023",
-    group: "Earlier",
-  },
-  {
-    src: "/gallery/rob4.jpeg",
-    alt: "Robotics and IoT TransforME exhibition",
-    caption: "Showcasing the award-winning project at the Robotics and IoT TransforME exhibition.",
-    year: "2023",
-    group: "Earlier",
+    line: "It began with a robot.",
+    photos: [
+      { src: "/gallery/rob2.jpg", caption: "With the robot, at the TransforME exhibition.", width: 960, height: 1179 },
+      { src: "/gallery/rob1.jpg", caption: "Best Participant, Robotics and IoT.", width: 607, height: 1080 },
+      { src: "/gallery/rob3.jpeg", caption: "The robot, up close.", width: 1280, height: 720 },
+    ],
   },
 ];
 
-export const galleryGroups = [
-  "All",
-  "Talks & teaching",
-  "Field work",
-  "Building",
-  "Community",
-  "Earlier",
+const pick = (src: string) => {
+  const photo = journey.flatMap((y) => y.photos).find((p) => p.src === src);
+  if (!photo) throw new Error(`${src} is not in the journey`);
+  return photo;
+};
+
+/** The four on the home page. */
+export const favourites = [
+  pick("/gallery/enbw3.jpeg"),
+  pick("/gallery/1_1.jpeg"),
+  pick("/gallery/cadi6.jpeg"),
+  pick("/gallery/cadi2.jpg"),
 ];

@@ -1,248 +1,156 @@
-import Link from "next/link";
 import Image from "next/image";
-import { Hero } from "@/components/hero/Hero";
-import { Section } from "@/components/ui/Section";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Reveal } from "@/components/ui/Reveal";
-import { FeaturedCard } from "@/components/work/ProjectCard";
-import { PublicationCard } from "@/components/research/PublicationCard";
-import { Timeline } from "@/components/sections/Timeline";
-import { byTier } from "@/content/projects";
-import { publications } from "@/content/publications";
-import { experience } from "@/content/experience";
-import { certifications } from "@/content/certifications";
-import { writing } from "@/content/writing";
-import { about } from "@/content/about";
-import { site } from "@/content/site";
+import Link from "next/link";
+import { DeepField } from "@/components/DeepField";
+import {
+  certifications,
+  coauthored,
+  paper,
+  site,
+  work,
+  writing,
+  type Row,
+} from "@/content/site";
+import { favourites } from "@/content/gallery";
+import portrait from "../../public/img/solomon-cutout.png";
+
+function Rows({ items }: { items: Row[] }) {
+  return (
+    <ul className="rows">
+      {items.map((item) => (
+        <li key={item.href}>
+          <a href={item.href}>
+            <span className="row-title">{item.title}</span>
+            <span className="row-when">{item.when}</span>
+            {item.note ? <span className="row-note">{item.note}</span> : null}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Home() {
-  const featured = byTier(1);
-  const lead = publications[0];
-  const rest = publications.slice(1, 3);
-
   return (
-    <>
-      <Hero />
-
-      {/* 01 — Featured work ------------------------------------------------ */}
-      <Section id="work">
-        <SectionHeader
-          index="01"
-          title="Selected Work"
-          intro="Making computers go beep boop—reliably, at scale, and under real-world constraints."
-          action={{ label: "All work", href: "/work" }}
+    <main id="main">
+      <section className="hero">
+        <DeepField />
+        <Image
+          className="figure"
+          src={portrait}
+          alt="Solomon Eshun, mid-sentence, giving a talk"
+          sizes="(max-width: 800px) 720px, 960px"
+          priority
         />
-        <div>
-          {featured.map((p, i) => (
-            <FeaturedCard key={p.slug} project={p} index={i} />
-          ))}
-        </div>
-      </Section>
-
-      {/* 02 — Research ----------------------------------------------------- */}
-      <Section id="research" className="border-y border-border bg-surface/40">
-        <SectionHeader
-          index="02"
-          title="Research"
-          intro="Evidence, uncertainty, and the boundary between machine inference and human judgement."
-          action={{ label: "All publications", href: "/research" }}
-        />
-        <div className="grid gap-4">
-          <PublicationCard pub={lead} lead index={0} />
-          <div className="grid gap-4 md:grid-cols-2">
-            {rest.map((p, i) => (
-              <PublicationCard key={p.id} pub={p} index={i + 1} />
-            ))}
-          </div>
-        </div>
-        <Reveal delay={2} className="mt-6">
-          <Link
-            href="/research"
-            className="group inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
-          >
-            {publications.length - 3} more publications
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </Link>
-        </Reveal>
-      </Section>
-
-      {/* 03 — Experience --------------------------------------------------- */}
-      <Section id="experience">
-        <SectionHeader
-          index="03"
-          title="Experience"
-          intro="Talk is cheap. Here is what made it into production."
-          action={{ label: "Full history", href: "/experience" }}
-        />
-        <div className="grid gap-14 lg:grid-cols-[1fr_260px] lg:gap-16">
-          <Timeline items={experience.slice(0, 4)} />
-          <aside className="lg:pt-2">
-            <Reveal>
-              <h3 className="label mb-4">Certification</h3>
-              <div className="space-y-3">
-                {certifications.map((c) => (
-                <div
-                  key={c.name}
-                  className="grid min-h-36 grid-cols-[84px_1fr] overflow-hidden rounded-xl border border-border bg-surface"
-                >
-                  {c.image ? (
-                    <div className="relative border-r border-border bg-[#f7f5f2]">
-                      <Image
-                        src={c.image}
-                        alt={`${c.name} certificate issued to Solomon Eshun`}
-                        fill
-                        sizes="84px"
-                        className="object-contain p-1.5"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="flex min-w-0 flex-col p-4">
-                    <p className="text-[13.5px] leading-snug font-medium text-text">{c.name}</p>
-                    <p className="mt-2 font-mono text-[10px] leading-relaxed text-faint">
-                      {c.issuer} · {c.issued}
-                      {c.expires ? ` — ${c.expires}` : ""}
-                    </p>
-                    {c.credentialUrl ? (
-                      <a
-                        href={c.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-auto inline-block pt-3 font-mono text-[10.5px] text-accent transition-colors hover:text-accent-hover"
-                      >
-                        verify ↗
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-                ))}
-              </div>
-              <Link
-                href="/experience"
-                className="group mt-5 inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
-              >
-                Education & earlier roles
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </Link>
-            </Reveal>
-          </aside>
-        </div>
-      </Section>
-
-      {/* 04 — Writing ------------------------------------------------------ */}
-      <Section id="writing" className="border-y border-border bg-surface/40">
-        <SectionHeader
-          index="04"
-          title="Writing"
-          intro="Notes from the lab: methods, results, and useful failures."
-          action={{ label: "All writing", href: "/writing" }}
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          {writing.slice(0, 3).map((w, i) => (
-            <Reveal key={w.url} as="article" delay={i}>
-              <a
-                href={w.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-border-strong"
-              >
-                <div className="label mb-3">
-                  {w.source} · {w.date}
-                </div>
-                <h3 className="pretty text-lg leading-snug font-semibold text-text transition-colors group-hover:text-accent">
-                  {w.title}
-                </h3>
-                <p className="pretty mt-3 flex-1 text-[14px] leading-relaxed text-muted">
-                  {w.summary}
-                </p>
-                <span className="mt-5 font-mono text-[11px] text-faint">Read ↗</span>
-              </a>
-            </Reveal>
-          ))}
-          <Reveal delay={1}>
-            <Link
-              href="/writing"
-              className="group flex h-full flex-col justify-between rounded-xl border border-dashed border-border p-6 transition-colors hover:border-accent/50"
-            >
-              <div>
-                <div className="label mb-3">{writing.length} pieces</div>
-                <h3 className="text-lg leading-snug font-semibold text-text transition-colors group-hover:text-accent">
-                  All writing
-                </h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-muted">
-                  System studies and essays from Lumis, plus earlier notes on Medium.
-                </p>
-              </div>
-              <span className="mt-5 font-mono text-[11px] text-faint">/writing →</span>
-            </Link>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* 05 — About ------------------------------------------------------- */}
-      <Section id="about">
-        <div className="grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
-          <Reveal>
-            <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-surface-2">
-              <Image
-                src="/img/speaking.jpeg"
-                alt="Solomon Eshun presenting an AI agents workshop at the Ghana Data Science Summit"
-                fill
-                sizes="(max-width: 1024px) 100vw, 260px"
-                className="object-cover object-[45%_30%]"
-                style={{ filter: "var(--portrait-filter)" }}
-              />
-            </div>
-          </Reveal>
-
-          <div>
-            <div className="label mb-3 flex items-center gap-3">
-              <span className="text-accent">05</span>
-              <span className="h-px w-8 bg-border-strong" />
-              <span>About</span>
-            </div>
-            <Reveal>
-              <p className="balance text-[clamp(1.3rem,2.5vw,1.8rem)] leading-[1.22] font-medium text-text">
-                {about.lead}
-              </p>
-            </Reveal>
-            <Reveal delay={1}>
-              <p className="pretty mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-                {about.short}
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </Section>
-
-      {/* 06 — Contact ------------------------------------------------------ */}
-      <Section id="contact" className="border-t border-border">
-        <Reveal className="grid-field rounded-2xl border border-border bg-surface/60 p-8 md:p-14">
-          <div className="label mb-5">Contact</div>
-          <h2 className="text-[clamp(1.7rem,4vw,2.8rem)] leading-[1.08] font-semibold tracking-tight text-text">
-Got a problem nobody has cracked yet?
-          </h2>
-          <p className="pretty mt-5 text-[15px] leading-relaxed text-muted">
-            {about.seeking}
+        <div className="wrap hero-words">
+          <h1>
+            In search of <span>the unknown</span>
+            <span className="point">.</span>
+          </h1>
+          <p className="lead">
+            I&rsquo;m Solomon Eshun, founder of{" "}
+            <a href="https://deepfield.africa/">Deepfield</a>. I work in data, science and
+            AI, and study why systems fail.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-text px-5 py-2.5 text-sm font-medium text-bg transition-all duration-200 hover:gap-3"
-            >
-              {site.email}
-              <span aria-hidden>→</span>
-            </a>
-            <a
-              href={site.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-border-strong px-5 py-2.5 text-sm text-text transition-colors hover:border-accent hover:text-accent"
-            >
-              Download CV
-            </a>
-          </div>
-        </Reveal>
-      </Section>
-    </>
+        </div>
+      </section>
+
+      <section className="wrap statement" id="deepfield">
+        <h2>Deepfield is a data and AI infrastructure company.</h2>
+        <div>
+          <p>
+            The name comes from the Hubble Deep Field. In 1995 the telescope looked for
+            ten days at a patch of sky nobody had studied, and found about 3,000
+            galaxies. I think Africa&rsquo;s data is like that.
+          </p>
+          <a className="more" href="https://deepfield.africa/">
+            deepfield.africa
+          </a>
+        </div>
+      </section>
+
+      <section className="wrap block" id="work">
+        <h2>Work</h2>
+        <div>
+          <Rows items={work} />
+          <p className="aside">
+            Databricks certified professional in{" "}
+            <a href={certifications[0].href}>{certifications[0].label}</a> and{" "}
+            <a href={certifications[1].href}>{certifications[1].label}</a>. The rest is in
+            my <a href={site.cv}>CV</a>.
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap block" id="research">
+        <h2>Research</h2>
+        <div>
+          <Rows items={[paper]} />
+          <p className="aside">
+            Co-author of four preprints on Moremi Bio, an AI agent for biology:{" "}
+            {coauthored.map((c, i) => (
+              <span key={c.href}>
+                {i === 0 ? "" : i === coauthored.length - 1 ? " and " : ", "}
+                <a href={c.href}>{c.label}</a>
+              </span>
+            ))}
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap block" id="writing">
+        <h2>Writing</h2>
+        <div>
+          <Rows items={writing} />
+          <p className="aside">
+            More from <a href="https://www.deepfield.africa/research/">Deepfield</a> and{" "}
+            <a href="https://lumis.qadimlabs.com/blog">Lumis</a>.
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap photos" id="photos">
+        <h2 className="photos-title" lang="es">Galería</h2>
+        <Link className="wall strip" href="/gallery" aria-label="See all photos, year by year">
+          {favourites.map((photo) => (
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.caption}
+              width={photo.width}
+              height={photo.height}
+              style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
+              sizes="(max-width: 800px) 65vw, 360px"
+            />
+          ))}
+        </Link>
+        <p className="photos-more">
+          <Link href="/gallery">My journey in photos, year by year</Link>
+        </p>
+      </section>
+
+      <footer className="closing" id="contact">
+        <DeepField bright />
+        <div className="wrap">
+          <p className="closing-line">At the edge of what is possible.</p>
+          <a className="email" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <ul className="links">
+            {site.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href={site.cv}>CV</a>
+            </li>
+            <li>
+              <Link href="/gallery" lang="es">Galería</Link>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    </main>
   );
 }

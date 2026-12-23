@@ -1,28 +1,21 @@
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Section } from "@/components/ui/Section";
+import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
-import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Gallery",
-  description:
-    "Photographs from workshops, field work, conferences and late-night building.",
-  path: "/gallery",
-});
+export const metadata: Metadata = {
+  title: "Galería",
+  description: "Solomon Eshun's journey in photos, year by year.",
+};
 
 export default function GalleryPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Gallery"
-        art="galaxy"
-        figure="Fig. 07 — a disc, slowly turning"
-        title="Out in the world🌍."
-        intro="Sites, sessions, and a considerable amount of work conducted at unreasonable hours."
-      />
-      <Section>
-        <GalleryGrid />
-      </Section>
-    </>
+    <main id="main" className="wrap page">
+      <h1 lang="es">
+        Galería<span className="point">.</span>
+      </h1>
+      <p className="gloss"><span lang="es">Andanzas</span> 🙃 <small>(Spanish for wanderings)</small>
+        <br />
+        These are mine.</p>
+      <GalleryGrid />
+    </main>
   );
 }
