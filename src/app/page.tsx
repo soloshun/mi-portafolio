@@ -6,6 +6,7 @@ import {
   coauthored,
   paper,
   site,
+  talks,
   work,
   writing,
   type Row,
@@ -28,15 +29,18 @@ function Out({ children, ...link }: React.ComponentProps<"a">) {
 function Rows({ items }: { items: Row[] }) {
   return (
     <ul className="rows">
-      {items.map((item) => (
-        <li key={item.href}>
-          <Out href={item.href}>
-            <span className="row-title">{item.title}</span>
-            <span className="row-when">{item.when}</span>
-            {item.note ? <span className="row-note">{item.note}</span> : null}
-          </Out>
-        </li>
-      ))}
+      {items.map((item) => {
+        const Go = item.href.startsWith("/") ? Link : Out;
+        return (
+          <li key={item.title}>
+            <Go href={item.href}>
+              <span className="row-title">{item.title}</span>
+              <span className="row-when">{item.when}</span>
+              {item.note ? <span className="row-note">{item.note}</span> : null}
+            </Go>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -118,6 +122,17 @@ export default function Home() {
             More from <Out href="https://www.deepfield.africa/research/">Deepfield</Out> and{" "}
             <Out href="https://lumis.qadimlabs.com/blog">Lumis</Out>.
           </p>
+        </div>
+      </section>
+
+      <section className="wrap block" id="talks">
+        <h2 data-code={'print("hi")'}>Talks</h2>
+        <div>
+          <Rows items={talks.slice(0, 3)} />
+          <details className="aside">
+            <summary>More talks and teaching</summary>
+            <Rows items={talks.slice(3)} />
+          </details>
         </div>
       </section>
 

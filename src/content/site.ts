@@ -128,3 +128,55 @@ export const writing: Row[] = [
     href: "https://lumis.qadimlabs.com/blog/did-it-look-or-did-it-guess",
   },
 ];
+
+/** The first three show. The rest fold away under "More", so add as many as you like, best ones on top. */
+export const talks: Row[] = [
+  {
+    title: "Building and working in the age of AI",
+    note: "Ask me anything, InnovoTech Lab. Recorded.",
+    when: "Aug 2026",
+    href: "https://www.youtube.com/watch?v=-Vb-nwC7uEc",
+  },
+  {
+    title: "Building useful AI agents",
+    note: "Workshop, Ghana Data Science Summit.",
+    when: "2026",
+    href: "https://github.com/soloshun/agno_indaba_workshop",
+  },
+  {
+    title: "Software engineering in the age of AI",
+    note: "Tech & Beyond Expo, Academic City University.",
+    when: "2025",
+    href: "https://www.linkedin.com/posts/solomon-eshun-788568317_softwareengineering-ai-techandbeyondexpo-activity-7391428562798465024-n_BO",
+  },
+  {
+    title: "Write your own fraud check",
+    note: "Mobile money hackathon, InnoFemme's Hack for Equity.",
+    when: "Nov 2026",
+    href: "/gallery",
+  },
+  {
+    title: "Data engineering and MLOps",
+    note: "Teaching for Ishango.ai's industry readiness programme.",
+    when: "Nov to Dec 2026",
+    href: "https://github.com/soloshun/market-data-ml-pipeline",
+  },
+  {
+    title: "LoRA fine-tuning and vision-language models",
+    note: "Workshop, IndabaX Ghana, Ashesi University.",
+    when: "2025",
+    href: "https://www.linkedin.com/posts/minohealth-ai-labs_indabaxghana2025-datascience-minohealth-activity-7340762708012642304-BXoP",
+  },
+  {
+    title: "Python, Raspberry Pi and AI",
+    note: "Teaching at Global Code, University of Cape Coast.",
+    when: "2025",
+    href: "https://www.linkedin.com/posts/solomon-eshun-788568317_globalcode-python-iot-activity-7371082502087655424-yJWM",
+  },
+  {
+    title: "Python and generative AI",
+    note: "Teaching students in Montserrat, Grenada and Dominica, for Runmila AI Institute.",
+    when: "2025",
+    href: "https://www.linkedin.com/company/runmila-ai-institute/",
+  },
+];

@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/experience", destination: "/#work", permanent: true },
       { source: "/research", destination: "/#research", permanent: true },
       { source: "/writing", destination: "/#writing", permanent: true },
-      { source: "/talks", destination: "/gallery", permanent: true },
+      { source: "/talks", destination: "/#talks", permanent: true },
     ];
   },
 };

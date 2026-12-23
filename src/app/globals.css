@@ -304,6 +304,37 @@ h1 span {
   color: var(--text);
 }
 
+/* Older talks fold away here, so the page never grows. */
+.aside summary {
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.aside summary::-webkit-details-marker {
+  display: none;
+}
+
+.aside summary::after {
+  content: " +";
+  content: " +" / "";
+  color: var(--point);
+}
+
+.aside[open] summary::after {
+  content: " \2212";
+  content: " \2212" / "";
+}
+
+.aside summary:hover {
+  color: var(--text);
+}
+
+.aside .rows {
+  margin-top: 22px;
+}
+
 /* Photos fill each row edge to edge, whole, never cropped. */
 .wall {
   --high: 230px;
