@@ -3,6 +3,8 @@ import { Geist, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Facts } from "@/components/Facts";
+import { card, everywhere } from "@/content/seo";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -15,14 +17,10 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   alternates: { canonical: "./" },
-  openGraph: {
-    type: "website",
-    url: "./",
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
-    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Solomon Eshun. In search of the unknown." }],
-  },
+  creator: site.name,
+  openGraph: { type: "website", ...card(site.title, site.description) },
+  /** Lets search results show large photos and as much text as they like. */
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   twitter: { card: "summary_large_image" },
   icons: {
     icon: [{ url: "/hero-favicon.ico", type: "image/x-icon" }],
@@ -31,20 +29,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = { themeColor: "#0d0c0a" };
-
-/** Tells search engines who this is. */
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  alternateName: "Solo Shun",
-  jobTitle: "Founder",
-  worksFor: { "@type": "Organization", name: "Deepfield", url: "https://deepfield.africa/" },
-  description: site.description,
-  url: site.url,
-  image: `${site.url}/img/speaking.jpeg`,
-  sameAs: site.links.map((l) => l.href),
-};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -68,10 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-        />
+        <Facts graph={everywhere} />
         <Analytics />
         <SpeedInsights />
       </body>

@@ -97,3 +97,7 @@ export const widths = (photo: Photo, phone: number, tablet: number, desktop: num
   const wide = (high: number) => Math.round((photo.width / photo.height) * high);
   return `(max-width: 800px) ${Math.min(wide(phone), 335)}px, (max-width: 1100px) ${wide(tablet)}px, ${wide(desktop)}px`;
 };
+
+/** A caption without its emoji, for places that read it as text. */
+export const plain = (caption: string) =>
+  caption.replace(/\s*\p{Extended_Pictographic}\uFE0F?$/u, ".").replace(/\.\.$/, ".");

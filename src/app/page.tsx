@@ -10,6 +10,8 @@ import {
   writing,
   type Row,
 } from "@/content/site";
+import { Facts } from "@/components/Facts";
+import { profile } from "@/content/seo";
 import { favourites, widths } from "@/content/gallery";
 import portrait from "../../public/img/solomon-cutout.png";
 
@@ -20,15 +22,6 @@ function Out({ children, ...link }: React.ComponentProps<"a">) {
       {children}
       <span className="unseen"> (opens in a new tab)</span>
     </a>
-  );
-}
-
-/** A small aside in code, beside a heading. Decoration only. */
-function Code({ children }: { children: string }) {
-  return (
-    <code className="code" aria-hidden>
-      {children}
-    </code>
   );
 }
 
@@ -67,7 +60,7 @@ export default function Home() {
           </h1>
           <p className="lead">
             I&rsquo;m Solomon Eshun, founder of{" "}
-            <Out href="https://deepfield.africa/">Deepfield</Out>. I work in data, science and
+            <Out href="https://www.deepfield.africa/">Deepfield</Out>. I work in data, science and
             AI, and study why systems fail.
           </p>
         </div>
@@ -81,16 +74,14 @@ export default function Home() {
             ten days at a patch of sky nobody had studied, and found about 3,000
             galaxies. I think Africa&rsquo;s data is like that.
           </p>
-          <Out className="more" href="https://deepfield.africa/">
+          <Out className="more" href="https://www.deepfield.africa/">
             deepfield.africa
           </Out>
         </div>
       </section>
 
       <section className="wrap block" id="work">
-        <h2>
-          Work <Code>while (true)</Code>
-        </h2>
+        <h2 data-code="while (true)">Work</h2>
         <div>
           <Rows items={work} />
           <p className="aside">
@@ -103,9 +94,7 @@ export default function Home() {
       </section>
 
       <section className="wrap block" id="research">
-        <h2>
-          Research <Code>try / catch</Code>
-        </h2>
+        <h2 data-code="try / catch">Research</h2>
         <div>
           <Rows items={[paper]} />
           <p className="aside">
@@ -122,9 +111,7 @@ export default function Home() {
       </section>
 
       <section className="wrap block" id="writing">
-        <h2>
-          Writing <Code>{"// comments"}</Code>
-        </h2>
+        <h2 data-code="// comments">Writing</h2>
         <div>
           <Rows items={writing} />
           <p className="aside">
@@ -162,7 +149,7 @@ export default function Home() {
           <p className="closing-line">At the edge of what is possible.</p>
           <p className="emails">
             <a href={`mailto:${site.email}`}>{site.email}</a>&nbsp;
-            <Code>||</Code>
+            <code aria-hidden>||</code>
             <span className="unseen">or</span>{" "}
             <a href={`mailto:${site.gmail}`}>{site.gmail}</a>
           </p>
@@ -181,6 +168,7 @@ export default function Home() {
           </ul>
         </div>
       </footer>
+      <Facts graph={profile} />
     </main>
   );
 }

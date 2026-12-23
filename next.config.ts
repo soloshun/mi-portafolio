@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
   /** The site used to have a page for each of these. Old links still land somewhere. */
   async redirects() {
     return [
-      { source: "/work", destination: "/#work", permanent: false },
-      { source: "/experience", destination: "/#work", permanent: false },
-      { source: "/research", destination: "/#research", permanent: false },
-      { source: "/writing", destination: "/#writing", permanent: false },
-      { source: "/talks", destination: "/gallery", permanent: false },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/experience", destination: "/#work", permanent: true },
+      { source: "/research", destination: "/#research", permanent: true },
+      { source: "/writing", destination: "/#writing", permanent: true },
+      { source: "/talks", destination: "/gallery", permanent: true },
     ];
   },
 };

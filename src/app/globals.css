@@ -241,18 +241,22 @@ h1 span {
   letter-spacing: -0.01em;
 }
 
-.code {
+/* A small aside in code beside a heading. Drawn here so it is not read as part of the heading. */
+.block h2[data-code]::after,
+.emails code {
   font: 14px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   letter-spacing: 0;
   white-space: nowrap;
+}
+
+.block h2[data-code]::after {
+  content: attr(data-code);
+  content: attr(data-code) / "";
+  margin-left: 12px;
   color: var(--muted);
 }
 
-.block h2 .code {
-  margin-left: 4px;
-}
-
-.emails .code {
+.emails code {
   color: var(--point);
 }
 

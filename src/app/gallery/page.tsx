@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { Facts } from "@/components/Facts";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { album, card } from "@/content/seo";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Galería",
-  description: "Solomon Eshun's journey in photos, year by year.",
+  title: { absolute: site.gallery.title },
+  description: site.gallery.description,
+  openGraph: { type: "website", ...card(site.gallery.title, site.gallery.description) },
 };
 
 export default function GalleryPage() {
@@ -16,6 +20,7 @@ export default function GalleryPage() {
         <br />
         These are mine.</p>
       <GalleryGrid />
+      <Facts graph={album} />
     </main>
   );
 }

@@ -5,7 +5,12 @@ export const site = {
   url: "https://solomoneshun.vercel.app",
   title: "Solomon Eshun, founder of Deepfield",
   description:
-    "Solomon Eshun is the founder of Deepfield, a data and AI infrastructure company. He works in data, science and AI, and studies why systems fail.",
+    "Solomon Eshun is the founder of Deepfield, a data and AI infrastructure company in Accra, Ghana. Machine learning engineer. Studies why systems fail.",
+  gallery: {
+    title: "Galería: Solomon Eshun in photos",
+    description:
+      "Solomon Eshun's journey in photos, year by year: starting Deepfield, building AI at MinoHealth, flying drones over farms, and teaching across Ghana.",
+  },
   email: "solomon@deepfield.africa",
   gmail: "solomoneshun373@gmail.com",
   cv: "/SolomonEshun_Resume_AI_ML_Engineer.pdf",
@@ -55,15 +60,19 @@ export const work: Row[] = [
 export const certifications = [
   {
     label: "data engineering",
+    name: "Databricks Certified Data Engineer Professional",
     href: "https://credentials.databricks.com/cfb933ea-691c-41ef-bc2f-196cf568008a",
   },
   {
     label: "machine learning",
+    name: "Databricks Certified Machine Learning Professional",
     href: "https://credentials.databricks.com/2d46eea5-86bb-4f6a-b7e5-c2ebed3cfe00",
   },
 ];
 
-export const paper: Row = {
+export const paper = {
+  name: "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+  published: "2026-08-03",
   title: "Agentic self-healing for data and AI pipelines",
   note: "First author. How AI can find, fix and check a broken pipeline safely.",
   when: "2026",
@@ -72,10 +81,30 @@ export const paper: Row = {
 
 /** Co-authored preprints, all from the same research agent. */
 export const coauthored = [
-  { label: "finding antigens", href: "https://doi.org/10.64898/2025.12.17.694980" },
-  { label: "new antibiotics", href: "https://www.biorxiv.org/content/10.1101/2025.08.21.671656v1" },
-  { label: "malaria antibodies", href: "https://www.biorxiv.org/content/10.1101/2025.02.12.637967v1" },
-  { label: "the risk of misuse", href: "https://arxiv.org/abs/2505.17154" },
+  {
+    label: "finding antigens",
+    name: "Moremi Bio Agent: Using Neisseria meningitidis Reference Data for the Double-Blinded Validation of a General Purpose Biology-Trained Reasoning Model for Pathogen and Antigen Discovery",
+    published: "2025-12-19",
+    href: "https://doi.org/10.64898/2025.12.17.694980",
+  },
+  {
+    label: "new antibiotics",
+    name: "Moremi Bio Agent: Leveraging Agentic Large Language Model for the Discovery of Broad-Spectrum Antibiotics for Enterobacteriaceae",
+    published: "2025-08-24",
+    href: "https://www.biorxiv.org/content/10.1101/2025.08.21.671656v1",
+  },
+  {
+    label: "malaria antibodies",
+    name: "Moremi Bio Agent: Application of A Foundation Model and End-to-End Automation in the Design and Validation of Monoclonal Antibodies Targeting Plasmodium falciparum Invasion Complex",
+    published: "2025-02-14",
+    href: "https://www.biorxiv.org/content/10.1101/2025.02.12.637967v1",
+  },
+  {
+    label: "the risk of misuse",
+    name: "Can Large Language Models Design Biological Weapons? Evaluating Moremi Bio",
+    published: "2025-05-22",
+    href: "https://arxiv.org/abs/2505.17154",
+  },
 ];
 
 /** Three at most: the pieces that explain the big picture. The rest live on Deepfield and Lumis. */

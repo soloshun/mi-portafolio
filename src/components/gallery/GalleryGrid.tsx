@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { journey, widths } from "@/content/gallery";
+import { journey, plain, widths } from "@/content/gallery";
 
 const gallery = journey.flatMap(({ year, photos }) => photos.map((photo) => ({ ...photo, year })));
 const first = journey[0].photos.slice(0, 4);
@@ -55,7 +55,7 @@ export function GalleryGrid() {
                 >
                   <Image
                     src={photo.src}
-                    alt=""
+                    alt={`${plain(photo.caption)} ${year}.`}
                     width={photo.width}
                     height={photo.height}
                     sizes={widths(photo, 200, 260, 380)}
