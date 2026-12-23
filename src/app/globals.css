@@ -308,6 +308,14 @@ h1 span {
   line-height: 1.1;
 }
 
+.photos-title sub {
+  margin-left: 4px;
+  vertical-align: baseline;
+  font: 16px/1 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
 .photos-more {
   margin-top: 22px;
   text-decoration: underline;

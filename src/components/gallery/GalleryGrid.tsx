@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { journey } from "@/content/gallery";
+import { journey, widths } from "@/content/gallery";
 
 const gallery = journey.flatMap(({ year, photos }) => photos.map((photo) => ({ ...photo, year })));
+const first = journey[0].photos.slice(0, 4);
 
 /** Arrow and close icons from Lucide (lucide.dev, ISC licence). */
 const icons = {
@@ -57,7 +58,8 @@ export function GalleryGrid() {
                     alt=""
                     width={photo.width}
                     height={photo.height}
-                    sizes="(max-width: 800px) 90vw, 560px"
+                    sizes={widths(photo, 200, 260, 380)}
+                    loading={first.includes(photo) ? "eager" : "lazy"}
                   />
                 </button>
                 <figcaption>{photo.caption}</figcaption>
@@ -85,7 +87,7 @@ export function GalleryGrid() {
               alt={current.caption}
               width={current.width}
               height={current.height}
-              sizes="100vw"
+              sizes={`min(100vw, ${Math.round((74 * current.width) / current.height)}vh)`}
             />
             <p>
               <span>{current.year}</span> {current.caption}

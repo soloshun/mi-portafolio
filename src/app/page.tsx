@@ -10,7 +10,7 @@ import {
   writing,
   type Row,
 } from "@/content/site";
-import { favourites } from "@/content/gallery";
+import { favourites, widths } from "@/content/gallery";
 import portrait from "../../public/img/solomon-cutout.png";
 
 function Rows({ items }: { items: Row[] }) {
@@ -110,7 +110,9 @@ export default function Home() {
       </section>
 
       <section className="wrap photos" id="photos">
-        <h2 className="photos-title" lang="es">Galería</h2>
+        <h2 className="photos-title" lang="es">
+          Galería<span className="point">.</span> <sub>andanzas</sub>
+        </h2>
         <Link className="wall strip" href="/gallery" aria-label="See all photos, year by year">
           {favourites.map((photo) => (
             <Image
@@ -120,7 +122,7 @@ export default function Home() {
               width={photo.width}
               height={photo.height}
               style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
-              sizes="(max-width: 800px) 65vw, 360px"
+              sizes={widths(photo, 170, 260, 260)}
             />
           ))}
         </Link>

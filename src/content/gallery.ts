@@ -10,6 +10,14 @@ export const journey: Year[] = [
     year: "2026",
     line: "Worked remotely, late into the night. Started Deepfield.",
     photos: [
+      { src: "/gallery/deepfield-night.jpg", caption: "Starting Deepfield, outside, after dark.", width: 1200, height: 1600 },
+      { src: "/gallery/unknown.jpg", caption: "In search of the unknown. Some of it is already written down.", width: 1086, height: 1448 },
+      { src: "/gallery/summit-door.jpg", caption: "German-African Business Summit, Accra.", width: 1205, height: 1600 },
+      { src: "/gallery/summit-arch.jpg", caption: "On the way out.", width: 1205, height: 1600 },
+      { src: "/gallery/summit-two.jpg", caption: "Good company, same day.", width: 1205, height: 1600 },
+      { src: "/gallery/hack-mentoring.jpg", caption: "Mentoring at InnoFemme's Hack for Equity.", width: 1600, height: 1224 },
+      { src: "/gallery/hack-talk.jpg", caption: "My talk there: write your own mobile money fraud check.", width: 1600, height: 1066 },
+      { src: "/gallery/hack-team.jpg", caption: "Helping the teams think it through.", width: 1600, height: 1385 },
       { src: "/gallery/enbw3.jpeg", caption: "Remote work at EnBW.", width: 1200, height: 1600 },
       { src: "/gallery/noeud1.jpeg", caption: "Building Noeud after midnight.", width: 1152, height: 2048 },
       { src: "/gallery/enbw5.jpeg", caption: "The desk.", width: 1152, height: 2048 },
@@ -19,7 +27,7 @@ export const journey: Year[] = [
   },
   {
     year: "2025",
-    line: "Flew drones over farms. Taught what I knew.",
+    line: "Flew drones over farms. Built AI for biology. Taught what I knew.",
     photos: [
       { src: "/gallery/cadi3.jpg", caption: "Landing in the Savannah Region with the team.", width: 800, height: 600 },
       { src: "/gallery/cadi6.jpeg", caption: "Carrying the drone. The fence keeps cattle off the yams.", width: 809, height: 1080 },
@@ -28,17 +36,29 @@ export const journey: Year[] = [
       { src: "/gallery/cadi5.jpg", caption: "Accra from the window, flying home.", width: 960, height: 1280 },
       { src: "/gallery/ind2.jpg", caption: "IndabaX Ghana, Ashesi University.", width: 2048, height: 1536 },
       { src: "/gallery/ind3.jpg", caption: "After the LoRA fine-tuning workshop.", width: 2048, height: 1536 },
+      { src: "/gallery/lab-morning.jpg", caption: "MinoHealth AI Labs, twenty past seven in the morning.", width: 1200, height: 1600 },
+      { src: "/gallery/lab-closer.jpg", caption: "Same morning, up close.", width: 1600, height: 1200 },
+      { src: "/gallery/lab-moremi.jpg", caption: "At the Moremi board.", width: 1200, height: 1600 },
+      { src: "/gallery/lab-board.jpg", caption: "Same board, further back.", width: 1200, height: 1600 },
+      { src: "/gallery/lab-thinking.jpg", caption: "Thinking it through.", width: 960, height: 1280 },
+      { src: "/gallery/lab-hood.jpg", caption: "Hood up, head down.", width: 960, height: 1280 },
+      { src: "/gallery/lab-couch.jpg", caption: "Working from the couch.", width: 960, height: 1280 },
+      { src: "/gallery/lab-above.jpg", caption: "Two notebooks, two screens, two phones.", width: 1105, height: 1280 },
+      { src: "/gallery/lab-hoodie.jpg", caption: "Still going to make it.", width: 1200, height: 1600 },
+      { src: "/gallery/lab-desk.jpg", caption: "At my desk.", width: 1200, height: 1600 },
+      { src: "/gallery/lab-lights.jpg", caption: "Lights down, with the MinoHealth team.", width: 960, height: 1280 },
       { src: "/gallery/run2.jpeg", caption: "Teaching students in Montserrat, Grenada and Dominica, online.", width: 1080, height: 810 },
       { src: "/gallery/glb3.jpg", caption: "Debugging together at Global Code, Cape Coast.", width: 2048, height: 1365 },
       { src: "/gallery/glb5.jpeg", caption: "Teaching at Global Code, a year after I was the student.", width: 1080, height: 808 },
       { src: "/gallery/ds1.jpg", caption: "DS-I Africa Consortium Meeting.", width: 3024, height: 4032 },
       { src: "/gallery/1_1.jpeg", caption: "Finishing the portrait, DS-I Africa.", width: 1080, height: 810 },
       { src: "/gallery/3.jpg", caption: "Software engineering in the age of AI, Tech & Beyond Expo.", width: 2400, height: 3600 },
+      { src: "/gallery/academic-city.jpg", caption: "On stage at Academic City University.", width: 591, height: 788 },
     ],
   },
   {
     year: "2024",
-    line: "Finished university. Joined an AI lab.",
+    line: "Finished university. Joined MinoHealth AI Labs.",
     photos: [
       { src: "/gallery/glb2.jpg", caption: "Showing ActiveTrack, an AI fitness tracker, at Global Code.", width: 800, height: 533 },
       { src: "/gallery/glb1.jpg", caption: "Three weeks of Python and Raspberry Pi, done.", width: 800, height: 600 },
@@ -68,3 +88,12 @@ export const favourites = [
   pick("/gallery/cadi6.jpeg"),
   pick("/gallery/cadi2.jpg"),
 ];
+
+/**
+ * Tells the browser how wide a photo will be shown, so it downloads one that size.
+ * Takes the photo's rough height on a phone, a tablet and a desktop.
+ */
+export const widths = (photo: Photo, phone: number, tablet: number, desktop: number) => {
+  const wide = (high: number) => Math.round((photo.width / photo.height) * high);
+  return `(max-width: 800px) ${Math.min(wide(phone), 335)}px, (max-width: 1100px) ${wide(tablet)}px, ${wide(desktop)}px`;
+};
