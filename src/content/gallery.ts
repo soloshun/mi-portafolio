@@ -84,7 +84,7 @@ export const journey: Year[] = [
     year: "Before 2023",
     line: "Started university in 2020. Dabbled in a bit of everything. Asked too many questions.",
     photos: [
-      { src: "/gallery/questions.jpg", caption: "No photos of this part. This is roughly how it felt.", width: 2000, height: 1333 },
+      { src: "/gallery/curious.jpg", caption: "No photos of this part. This is roughly how it felt.", width: 2000, height: 1333 },
     ],
   },
 ];
