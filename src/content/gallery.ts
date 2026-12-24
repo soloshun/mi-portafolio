@@ -65,24 +65,24 @@ export const journey: Year[] = [
     year: "2024",
     line: "Finished university. Joined MinoHealth AI Labs.",
     photos: [
-      { src: "/gallery/uni-code.jpg", caption: "University days. The slide was right.", width: 810, height: 1080 },
       { src: "/gallery/glb2.jpg", caption: "Showing ActiveTrack, an AI fitness tracker, at Global Code.", width: 800, height: 533 },
       { src: "/gallery/glb1.jpg", caption: "Three weeks of Python and Raspberry Pi, done.", width: 800, height: 600 },
-      { src: "/gallery/uni-lab.jpg", caption: "University friends, outside the ICT lab.", width: 810, height: 1080 },
     ],
   },
   {
     year: "2023",
-    line: "It began with a robot.",
+    line: "On campus in Cape Coast. It began with a robot.",
     photos: [
       { src: "/gallery/rob2.jpg", caption: "With the robot, at the TransforME exhibition.", width: 960, height: 1179 },
-      { src: "/gallery/rob1.jpg", caption: "Best Participant, Robotics and IoT.", width: 607, height: 1080 },
+      { src: "/gallery/uni-code.jpg", caption: "University days. The slide was right.", width: 810, height: 1080 },
+      { src: "/gallery/uni-lab.jpg", caption: "University friends, outside the ICT lab.", width: 810, height: 1080 },
       { src: "/gallery/rob3.jpeg", caption: "The robot, up close 🤖", width: 1280, height: 720 },
+      { src: "/gallery/rob1.jpg", caption: "Best Participant, Robotics and IoT.", width: 607, height: 1080 },
     ],
   },
   {
     year: "Before 2023",
-    line: "Dabbled in a bit of everything. Asked too many questions.",
+    line: "Started university in 2020. Dabbled in a bit of everything. Asked too many questions.",
     photos: [
       { src: "/gallery/questions.jpg", caption: "No photos of this part. This is roughly how it felt.", width: 2000, height: 1333 },
     ],
